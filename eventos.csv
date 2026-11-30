@@ -1,0 +1,24 @@
+﻿tiempo_s,id,clase,sentido,calzada
+0.33,17,Auto,Alejandose,derecha
+0.53,11,Auto,Hacia la camara,izquierda
+0.6,13,Auto,Hacia la camara,izquierda
+0.67,3,Auto,Alejandose,derecha
+0.73,4,Auto,Alejandose,derecha
+0.8,16,Auto,Hacia la camara,izquierda
+2.6,26,Auto,Hacia la camara,izquierda
+2.67,19,Auto,Hacia la camara,izquierda
+3.2,25,Auto,Hacia la camara,izquierda
+4.21,31,Auto,Alejandose,derecha
+4.47,10,Auto,Alejandose,derecha
+4.87,55,Auto,Hacia la camara,izquierda
+5.34,46,Auto,Hacia la camara,izquierda
+5.61,57,Auto,Hacia la camara,izquierda
+5.61,56,Auto,Alejandose,derecha
+6.41,6,Auto,Alejandose,derecha
+7.01,80,Auto,Alejandose,derecha
+7.88,86,Auto,Hacia la camara,izquierda
+8.48,73,Auto,Hacia la camara,izquierda
+8.61,82,Auto,Hacia la camara,izquierda
+8.75,47,Auto,Alejandose,derecha
+8.81,103,Auto,Alejandose,derecha
+9.55,85,Auto,Hacia la camara,izquierda
