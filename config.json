@@ -18,8 +18,8 @@
   "trafico": {
     "ventana_segundos": 10,
     "zona_y_min": 0.45,
-    "velocidad_lenta": 0.6,
-    "velocidad_media": 1.5,
+    "velocidad_lenta": 0.45,
+    "velocidad_media": 0.95,
     "min_vehiculos_congestion": 6
   },
 

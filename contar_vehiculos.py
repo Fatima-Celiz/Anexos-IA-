@@ -115,10 +115,13 @@ class MedidorTrafico:
         vels = [d[1] for d in datos if d[1] is not None]
         return nivel_trafico(prom, statistics.median(vels) if vels else None, self.cfg_t)
 
-    def cerrar_ventana(self, t_fin):
+    def cerrar_ventana(self, t_fin, final=False):
         if self.n_frames == 0:
             return
         dur = max(t_fin - self.t_inicio, 1e-6)
+        if final and dur < self.ventana_s / 2:
+            # el resto al final del video (menos de la mitad de una ventana) no se reporta
+            return
         for c in self.calzadas:
             prom = self.suma_veh[c] / self.n_frames
             vel = statistics.median(self.velocidades[c]) if self.velocidades[c] else None
@@ -126,8 +129,8 @@ class MedidorTrafico:
                 "inicio_s": round(self.t_inicio, 1),
                 "fin_s": round(t_fin, 1),
                 "calzada": c,
-                "vehiculos_promedio": round(prom, 2),
-                "velocidad_mediana": round(vel, 3) if vel is not None else "",
+                "vehiculos_promedio": round(prom, 3),
+                "velocidad_mediana": round(vel, 4) if vel is not None else "",
                 "flujo_veh_min": round(self.cruces[c] * 60.0 / dur, 1),
                 "nivel": nivel_trafico(prom, vel, self.cfg_t),
             })
@@ -314,7 +317,7 @@ def procesar_video(cfg, vcfg, modelo, dispositivo, max_segundos=None, mostrar=Fa
             vel = i / (time.time() - t_ini)
             print(f"  {100 * i / total:5.1f}%  ({vel:.1f} fps, faltan ~{(total - i) / vel / 60:.1f} min)")
 
-    medidor.cerrar_ventana(i / fps)
+    medidor.cerrar_ventana(i / fps, final=True)
     cap.release()
     writer.release()
     if mostrar:
